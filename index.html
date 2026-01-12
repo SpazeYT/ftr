@@ -3,14 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Febbox Smart Banner</title>
 
   <!-- Apple Smart App Banner -->
-  <meta name="apple-itunes-app" content="app-id=1543861870">
+  <meta name="apple-itunes-app" content="app-id=6447810458">
 
-  <title>My App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f0f4ff;
+      color: #333;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 1rem;
+      color: #3366FF;
+    }
+    p {
+      font-size: 1.1rem;
+      max-width: 400px;
+    }
+    a.button {
+      margin-top: 2rem;
+      padding: 0.8rem 1.5rem;
+      background-color: #3366FF;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+    a.button:hover {
+      background-color: #264fcc;
+    }
+
+    /* Fake loading bar */
+    #loading-bar-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: #e0e0e0;
+      z-index: 9999;
+    }
+    #loading-bar {
+      width: 0%;
+      height: 100%;
+      background: #3366FF;
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome</h1>
-  <p>Open this page in Safari on iPhone to see the App Store banner.</p>
+  <div id="loading-bar-container">
+    <div id="loading-bar"></div>
+  </div>
+
+  <h1>Febbox</h1>
+  <p>
+    Open Febbox directly or install it via the Smart App Banner at the top of Safari (iPad/iPhone only).
+  </p>
+  <a href="https://apps.apple.com/app/id6447810458" class="button">Open in App Store</a>
+
+  <script>
+    // Inline JS to animate and persist the loading bar
+    (function() {
+      const bar = document.getElementById('loading-bar');
+      let width = 0;
+
+      function animateBar() {
+        if (width < 100) {
+          width += Math.random() * 15; // speed up
+          if(width > 100) width = 100;
+          bar.style.width = width + '%';
+          setTimeout(animateBar, 50); // faster steps
+        } else {
+          // keep it full
+          bar.style.width = '100%';
+        }
+      }
+
+      animateBar();
+
+      // Optional: persist the bar on page focus/unfocus
+      window.addEventListener('blur', () => { bar.style.width = '100%'; });
+      window.addEventListener('focus', () => { bar.style.width = '100%'; });
+    })();
+  </script>
 </body>
 </html>
